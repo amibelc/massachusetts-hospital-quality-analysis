@@ -21,3 +21,12 @@ WHERE State = 'MA'
   AND `Hospital overall rating` != 'Not Available'
 GROUP BY ownership
 ORDER BY avg_rating DESC;
+
+-- Q4: Which MA hospitals received a 5-star rating?
+SELECT `Facility Name`,
+       `City Town`,
+       `Hospital Ownership`
+FROM `cms.hospitals`
+WHERE State = 'MA'
+  AND `Hospital overall rating` = '5'
+ORDER BY `City Town`;
