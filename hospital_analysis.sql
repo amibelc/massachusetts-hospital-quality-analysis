@@ -11,3 +11,13 @@ FROM `cms.hospitals`
 WHERE State = 'MA'
 GROUP BY rating
 ORDER BY rating;
+
+-- Q3: Does ownership type affect hospital quality ratings in MA?
+SELECT `Hospital Ownership` AS ownership,
+       COUNT(*) AS num_hospitals,
+       ROUND(AVG(SAFE_CAST(`Hospital overall rating` AS INT64)), 2) AS avg_rating
+FROM `cms.hospitals`
+WHERE State = 'MA'
+  AND `Hospital overall rating` != 'Not Available'
+GROUP BY ownership
+ORDER BY avg_rating DESC;
