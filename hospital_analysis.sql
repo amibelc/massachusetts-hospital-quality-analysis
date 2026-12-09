@@ -30,3 +30,20 @@ FROM `cms.hospitals`
 WHERE State = 'MA'
   AND `Hospital overall rating` = '5'
 ORDER BY `City Town`;
+
+-- Q5: How does Massachusetts rank against other states on average hospital rating?
+WITH state_ratings AS (
+  SELECT State,
+         COUNT(*) AS num_rated_hospitals,
+         ROUND(AVG(SAFE_CAST(`Hospital overall rating` AS INT64)), 2) AS avg_rating
+  FROM `cms.hospitals`
+  WHERE `Hospital overall rating` != 'Not Available'
+  GROUP BY State
+  HAVING COUNT(*) >= 10
+)
+SELECT State,
+       num_rated_hospitals,
+       avg_rating,
+       RANK() OVER (ORDER BY avg_rating DESC) AS state_rank
+FROM state_ratings
+ORDER BY state_rank;
