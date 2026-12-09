@@ -27,7 +27,7 @@ This project analyzes hospital quality ratings in Massachusetts using public dat
 1. **Massachusetts has 85 hospitals** in the CMS dataset.
 2. **Rating distribution:** Of the 54 rated hospitals, 21 (39%) earned 4 or 5 stars, while 17 (31%) received only 1 or 2 stars. The most common rating was 3 stars (16 hospitals).
 3. **Ownership:** Non-profit hospitals, which make up 45 of the 54 rated hospitals in MA, averaged about 3.3 stars, while for-profit (proprietary) hospitals averaged just 2.17 stars, more than a full star lower. Government and VA categories contain only one hospital each, so their averages are not meaningful
-4. 
+4. **Top performers:** All 9 five-star hospitals in Massachusetts are private non-profits, including Massachusetts General Hospital and Brigham and Women's Hospital. Eight of the nine are in the Greater Boston area; Fairview Hospital in Great Barrington is the only five-star hospital in Western Massachusetts.
 
 ## Files
 | File | Description |
